@@ -1,0 +1,12 @@
+[Unit]
+Description=Jarvis wake word ("Hey Jarvis", offline openWakeWord)
+After=pipewire.service
+
+[Service]
+ExecStart="%h/Claude Projects/Personal Assistant/stt/.venv/bin/python" "%h/Claude Projects/Personal Assistant/stt/wake.py"
+Restart=on-failure
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=default.target

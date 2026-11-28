@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# pa-phone-notify "<title>" "<body>" — sends a Jarvis ping to the owner's phone. pa-remind calls it for every ping.
+# Does nothing until ~/.config/jarvis/phone.env (chmod 600) has ONE of:
+#   TELEGRAM_BOT_TOKEN=123:abc   and   TELEGRAM_CHAT_ID=123456      (a bot from @BotFather; chat id from @userinfobot)
+#   NTFY_URL=https://ntfy.sh/<a-long-secret-topic-name>             (ntfy app on the phone, subscribed to that topic)
+# Test:  pa-phone-notify "Jarvis test" "hello"   (prints what it did)
+set -u
+conf="$HOME/.config/jarvis/phone.env"
+[ -r "$conf" ] || { [ -t 1 ] && echo "not set up: create $conf (see the top of this script)"; exit 0; }
+TELEGRAM_BOT_TOKEN="" TELEGRAM_CHAT_ID="" NTFY_URL=""
+while IFS='=' read -r k v; do
+  case "$k" in TELEGRAM_BOT_TOKEN|TELEGRAM_CHAT_ID|NTFY_URL) v="${v%\"}"; v="${v#\"}"; printf -v "$k" '%s' "$v" ;; esac
+done < "$conf"
+title="${1:-Jarvis}"; body="${2:-}"
+if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+  curl -fsS -m 15 -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+    --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${title}"$'\n'"${body}" \
+    && { [ -t 1 ] && echo "sent to Telegram"; exit 0; }
+  echo "Telegram send failed" >&2; exit 1
+elif [ -n "$NTFY_URL" ]; then
+  curl -fsS -m 15 -o /dev/null -H "Title: $(printf '%s' "$title" | tr -cd '\40-\176')" -d "$title"$'\n'"$body" "$NTFY_URL" \
+    && { [ -t 1 ] && echo "sent to ntfy"; exit 0; }
+  echo "ntfy send failed" >&2; exit 1
+fi
+[ -t 1 ] && echo "not set up: $conf has no TELEGRAM_* or NTFY_URL values"
+exit 0

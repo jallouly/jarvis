@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Jarvis Senses",
+  "version": "1.2",
+  "description": "Lets Jarvis (The owner's local assistant) see tabs/downloads and read or drive pages. Talks only to 127.0.0.1 with a secret token.",
+  "permissions": ["tabs", "downloads", "scripting", "alarms", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "bg.js" },
+  "minimum_chrome_version": "116"
+}

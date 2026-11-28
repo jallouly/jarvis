@@ -1,0 +1,6 @@
+[Unit]
+Description=Jarvis weekly skill check (replay learned skills + trigger evals, report via outbox)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/jarvis-skill test --all --report

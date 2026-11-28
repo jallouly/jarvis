@@ -1,0 +1,10 @@
+[Unit]
+Description=Jarvis local speech-to-text (faster-whisper, localhost:8765)
+
+[Service]
+ExecStart="%h/Claude Projects/Personal Assistant/stt/.venv/bin/python" "%h/Claude Projects/Personal Assistant/stt/stt_server.py"
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

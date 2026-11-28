@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob: http://127.0.0.1:8765; connect-src http://127.0.0.1:8765">
+  <title>Jarvis</title>
+  <link rel="stylesheet" href="core.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="bars" width="300" height="300"></canvas>
+    <div id="core" class="idle">
+      <svg viewBox="-170 -170 340 340">
+        <defs>
+          <radialGradient id="sphere" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="35%" stop-color="#5ef2ff" stop-opacity="0.95"/>
+            <stop offset="70%" stop-color="#0a4b60" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#5ef2ff" stop-opacity="0.25"/>
+            <stop offset="65%" stop-color="#0a3240" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <circle r="150" fill="url(#glow)"/>
+        <g id="ticks" class="ring ticks"></g>
+        <circle class="ring arc" r="140" stroke="#5ef2ff" stroke-width="3" stroke-dasharray="52 35" fill="none"/>
+        <circle class="ring dashed" r="122" stroke="#5ef2ff" stroke-width="1.5" stroke-dasharray="5 9" fill="none"/>
+        <circle class="ring sweep" r="114" stroke="#5ef2ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="65 600" fill="none"/>
+        <circle class="ring gold" r="102" stroke="#f2c46d" stroke-width="1.4" stroke-dasharray="88 32 24 32" fill="none"/>
+        <circle class="ring ripple" r="62" stroke="#f2c46d" stroke-width="1.5" fill="none"/>
+        <circle class="sphere" r="60" fill="url(#sphere)"/>
+      </svg>
+    </div>
+  </div>
+  <div id="caption">
+    <div id="you"></div>
+    <div id="said"></div>
+    <div id="state"></div>
+  </div>
+  <div id="voices" class="hidden">
+    <div class="vhead"><span>VOICE</span><button id="vclose" title="Close">×</button></div>
+    <div id="vlist"></div>
+    <div class="vfoot">Click to hear &amp; use · right-click the orb to close</div>
+  </div>
+  <script src="core.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+ "runs": [{"args": ["Tattu R-Line 6S 1300mAh review"], "expect": "First result for 'Tattu R-Line"}],
+ "triggers": [
+  "search DuckDuckGo for betaflight 4.6 rates",
+  "what's the top search result for 'ELRS 3.5 vs 4.0'?",
+  "do a quick web search for DJI O4 air unit range and tell me the first hit"
+ ],
+ "non_triggers": [
+  "summarize the page I'm reading in Brave",
+  "play lofi beats on YouTube",
+  "search my Gmail for the scholarship email"
+ ]
+}

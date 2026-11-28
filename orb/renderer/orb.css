@@ -1,0 +1,81 @@
+* { box-sizing: border-box; margin: 0; padding: 0; scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; width: 0; height: 0; }
+
+html, body {
+  width: 100vw; height: 100vh; background: transparent !important;
+  overflow: hidden; user-select: none; -webkit-user-select: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #f1f5f9;
+}
+
+/* The Orb (64px circle, fixed bottom-right corner) */
+#orb {
+  position: fixed; right: 16px; bottom: 16px; width: 64px; height: 64px; border-radius: 50%;
+  cursor: pointer; touch-action: none; display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.orb-core {
+  width: 100%; height: 100%; border-radius: 50%; position: relative; z-index: 2;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* Idle state */
+#orb.idle .orb-core {
+  background: radial-gradient(circle at 35% 30%, #5eead4 0%, #14b8a6 30%, #0f766e 65%, #042f2e 100%);
+  box-shadow: 0 0 16px rgba(20, 184, 166, 0.45), 0 0 30px rgba(217, 119, 6, 0.32), inset 0 0 10px rgba(251, 191, 36, 0.38);
+  animation: orbBreathe 4s ease-in-out infinite;
+}
+@keyframes orbBreathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 14px rgba(20, 184, 166, 0.4), 0 0 26px rgba(217, 119, 6, 0.28), inset 0 0 8px rgba(251, 191, 36, 0.35); }
+  50% { transform: scale(1.04); box-shadow: 0 0 20px rgba(45, 212, 191, 0.55), 0 0 36px rgba(245, 158, 11, 0.45), inset 0 0 12px rgba(252, 211, 77, 0.5); }
+}
+
+/* Listening state */
+.orb-ring {
+  position: absolute; width: 64px; height: 64px; border-radius: 50%; border: 2px solid rgba(45, 212, 191, 0.85);
+  box-shadow: 0 0 14px rgba(45, 212, 191, 0.6); pointer-events: none; opacity: 0; z-index: 1; transition: opacity 0.2s;
+}
+#orb.listening .orb-ring { opacity: 1; }
+#orb.listening .orb-core {
+  background: radial-gradient(circle at 35% 30%, #99f6e4 0%, #2dd4bf 30%, #0d9488 65%, #042f2e 100%);
+  box-shadow: 0 0 24px rgba(45, 212, 191, 0.75), 0 0 38px rgba(251, 191, 36, 0.5), inset 0 0 14px rgba(253, 230, 138, 0.6);
+}
+
+/* Thinking state */
+.orb-shimmer {
+  position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; opacity: 0; z-index: 1; filter: blur(1px);
+}
+#orb.thinking .orb-shimmer {
+  opacity: 1; background: conic-gradient(from 0deg, transparent 0%, #2dd4bf 28%, #fbbf24 60%, transparent 85%);
+  animation: shimmerSpin 1.2s linear infinite;
+}
+#orb.thinking .orb-core {
+  background: radial-gradient(circle at 35% 30%, #5eead4 0%, #14b8a6 35%, #0f766e 70%, #042f2e 100%);
+  box-shadow: 0 0 16px rgba(20, 184, 166, 0.5), 0 0 28px rgba(245, 158, 11, 0.4);
+}
+@keyframes shimmerSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Speaking state */
+.orb-waves {
+  position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(45, 212, 191, 0.7);
+  pointer-events: none; opacity: 0; z-index: 1;
+}
+#orb.speaking .orb-waves { animation: wavePulse 1.3s ease-out infinite; }
+#orb.speaking .orb-core {
+  background: radial-gradient(circle at 35% 30%, #5eead4 0%, #14b8a6 30%, #0f766e 65%, #042f2e 100%);
+  animation: speakPulse 1.1s ease-in-out infinite alternate;
+}
+@keyframes wavePulse { 0% { transform: scale(0.95); opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
+@keyframes speakPulse {
+  0% { transform: scale(0.98); box-shadow: 0 0 16px rgba(20, 184, 166, 0.5), 0 0 24px rgba(245, 158, 11, 0.35); }
+  100% { transform: scale(1.06); box-shadow: 0 0 26px rgba(45, 212, 191, 0.8), 0 0 42px rgba(251, 191, 36, 0.6), inset 0 0 12px rgba(254, 240, 138, 0.6); }
+}
+
+/* Error state & shake */
+#orb.error .orb-core {
+  background: radial-gradient(circle at 35% 30%, #fca5a5 0%, #ef4444 35%, #b91c1c 70%, #450a0a 100%);
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.8), 0 0 38px rgba(245, 158, 11, 0.6), inset 0 0 10px rgba(254, 202, 202, 0.5);
+  animation: errorFlash 0.4s ease-in-out infinite alternate;
+}
+@keyframes errorFlash { 0% { transform: scale(1); filter: brightness(1); } 100% { transform: scale(1.04); filter: brightness(1.2); } }
+.shake { animation: orbShake 0.35s ease-in-out; }
+@keyframes orbShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }

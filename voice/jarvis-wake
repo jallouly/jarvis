@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# jarvis-wake on|off|status — "Hey Jarvis" wake word (offline; mic audio never leaves the laptop)
+case "${1:-status}" in
+  on)  systemctl --user enable --now jarvis-wake.service >/dev/null 2>&1 && echo "wake word ON — say \"Hey Jarvis\"" ;;
+  off) systemctl --user disable --now jarvis-wake.service >/dev/null 2>&1 && echo "wake word OFF" ;;
+  status) systemctl --user is-active --quiet jarvis-wake.service && echo ON || echo OFF ;;
+  *) echo "usage: jarvis-wake on|off|status"; exit 1 ;;
+esac

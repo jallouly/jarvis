@@ -1,0 +1,8 @@
+# Lint settings for `ruff check .` (tests/run.sh runs it when ruff is installed: `uv tool install ruff`).
+[tool.ruff]
+line-length = 170
+exclude = [".ai-work", "node_modules", ".venv", "mcp/.venv", "stt/.venv"]
+
+[tool.ruff.lint]
+select = ["E9", "F"]            # real errors: syntax, undefined names, unused imports/variables
+ignore = ["E702", "E701", "E731", "E741"]   # this code base uses compact one-liners on purpose

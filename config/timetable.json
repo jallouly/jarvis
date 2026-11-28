@@ -1,0 +1,47 @@
+{
+  "_note": "Example weekly timetable (replace with your own). Days: mon tue wed thu fri sat sun. pa-remind re-reads this file every run. quiet_hours = laptop local time (no spoken pings, messages held until they end); timezone = where the classes are.",
+  "timezone": "Europe/Paris",
+  "class_ping_minutes_before": 15,
+  "deadline_ping_hours_before": [
+    48,
+    24,
+    3
+  ],
+  "quiet_hours": [
+    "22:00",
+    "07:00"
+  ],
+  "speak_pings": true,
+  "semester_active_until": "2026-12-31",
+  "no_class_dates": [],
+  "classes": [
+    {
+      "day": "mon",
+      "start": "09:00",
+      "end": "11:00",
+      "course": "NET201",
+      "name": "Network Security"
+    },
+    {
+      "day": "tue",
+      "start": "14:00",
+      "end": "16:00",
+      "course": "CRY210",
+      "name": "Applied Cryptography"
+    },
+    {
+      "day": "wed",
+      "start": "10:00",
+      "end": "12:00",
+      "course": "FOR301",
+      "name": "Digital Forensics"
+    },
+    {
+      "day": "thu",
+      "start": "16:00",
+      "end": "18:00",
+      "course": "NET201",
+      "name": "Network Security"
+    }
+  ]
+}

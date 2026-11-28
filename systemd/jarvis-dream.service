@@ -1,0 +1,9 @@
+[Unit]
+Description=Jarvis dreaming: nightly memory tidy (proposed by Sonnet, checked + applied with backup)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/jarvis-dream
+# housekeeping once a night: old jobs/missions, their git refs, big logs
+ExecStartPost=-%h/.local/bin/jarvis-job prune
+TimeoutStartSec=1200

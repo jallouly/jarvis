@@ -1,0 +1,9 @@
+{
+  "name": "jarvis-orb",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jarvis floating orb: click, talk, hear the answer",
+  "main": "main.js",
+  "scripts": { "start": "electron . --ozone-platform=x11" },
+  "devDependencies": { "electron": "33.2.1" }
+}

@@ -1,0 +1,11 @@
+# Speech venv (stt/.venv, Python 3.12): Whisper speech-to-text, Kokoro + Edge voices, "Hey Jarvis" wake word.
+# Rebuild:  uv venv --python 3.12 stt/.venv && uv pip install --python stt/.venv/bin/python -r stt/requirements.txt
+# Top-level pins (what was tested on the RTX 4050 laptop, 2026-11-16). Exact full list: stt/requirements.lock.txt
+av==19.0.2
+ctranslate2==4.9.0
+edge-tts==7.3.1
+faster-whisper==1.2.1
+kokoro-onnx==0.6.1
+numpy==2.5.4
+onnxruntime-gpu==1.22.0
+openwakeword==0.4.0

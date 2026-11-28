@@ -1,0 +1,37 @@
+{
+  "_help": "Plain rules, no AI. on = event type; match = field -> regex; do = log | notify | speak (speak becomes notify when the screen is locked). text = 'Title | body' with {fields}.",
+  "rules": [
+    {
+      "on": "download.done",
+      "do": "notify",
+      "text": "Downloaded | {name}"
+    },
+    {
+      "on": "usb.add",
+      "match": {
+        "drone": "True"
+      },
+      "do": "speak",
+      "text": "Drone gear connected | {label} is plugged in. Want Betaflight open?"
+    },
+    {
+      "on": "battery.low",
+      "do": "speak",
+      "text": "Battery {pct}% | Plug in the charger."
+    },
+    {
+      "on": "net.down",
+      "do": "notify",
+      "text": "Internet is down | No connection for 20 seconds."
+    },
+    {
+      "on": "net.up",
+      "do": "notify",
+      "text": "Internet is back | Was down {after_s} s."
+    },
+    {
+      "on": "user.back",
+      "do": "flush"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[Unit]
+Description=Jarvis deadline + class reminders (pa-remind run)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/pa-remind run
+# the spoken ping (jarvis-say) is started in the background: don't kill it when `pa-remind run` exits
+KillMode=process
+TimeoutStopSec=5

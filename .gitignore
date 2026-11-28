@@ -1,0 +1,8 @@
+.ai-work/
+__pycache__/
+node_modules/
+.venv/
+browser/extension/config.js
+skills/learned/_pending/
+briefs/
+skills/learned/*/tests-last.json

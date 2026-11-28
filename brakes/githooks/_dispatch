@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Jarvis jobs run git with core.hooksPath pointing here (via env). Every hook first runs the repo's own
+# hook (its core.hooksPath or .git/hooks), so husky & co keep working. pre-push is blocked unless the owner approved a push for this turn (JARVIS_APPROVED, set outside the sandbox).
+name="$(basename "$0")"
+case ",${JARVIS_APPROVED:-}," in *,push,*) pushok=1 ;; *) pushok=0 ;; esac
+if [ "$name" = "pre-push" ] && [ "$pushok" = 0 ]; then
+  echo "JARVIS BRAKES: git push blocked (not approved for this job). Stop and report NEEDS_CONFIRMATION." >&2
+  echo "$(date '+%F %T') BLOCKED push: git pre-push hook :: git push" >> "${JARVIS_BRAKES_LOG:-/dev/null}" 2>/dev/null
+  exit 1
+fi
+here="$(cd "$(dirname "$0")" && pwd -P)"
+own="$(git config --local core.hooksPath 2>/dev/null)"           # the repo's own hooks (husky etc.)…
+[ -n "$own" ] || own="$(git rev-parse --git-dir 2>/dev/null)/hooks"   # …or plain .git/hooks
+own_real="$(cd "$own" 2>/dev/null && pwd -P)"
+[ -n "$own_real" ] && [ "$own_real" != "$here" ] && [ -x "$own/$name" ] && exec "$own/$name" "$@"
+exit 0

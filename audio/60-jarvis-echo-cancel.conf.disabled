@@ -1,0 +1,16 @@
+# Jarvis: echo-cancelled mic + speaker pair (WebRTC AEC). Jarvis plays its voice into
+# "jarvis_ec_sink" and listens on "jarvis_ec_source", so it never hears itself.
+# Your default mic/speaker are NOT changed. Remove this file + restart pipewire to undo.
+context.modules = [
+  { name = libpipewire-module-echo-cancel
+    args = {
+      library.name  = aec/libspa-aec-webrtc
+      node.latency  = 1024/48000
+      monitor.mode  = false
+      capture.props  = { node.name = "jarvis_ec_capture"  node.passive = true }
+      source.props   = { node.name = "jarvis_ec_source"   node.description = "Jarvis Echo-Cancelled Mic" }
+      sink.props     = { node.name = "jarvis_ec_sink"     node.description = "Jarvis Echo-Cancel Speaker" }
+      playback.props = { node.name = "jarvis_ec_playback" node.passive = true }
+    }
+  }
+]

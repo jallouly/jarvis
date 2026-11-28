@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# jarvis-media play|pause|play-pause|next|previous|status — control any music player (Spotify, browser, VLC…)
+# via the desktop's MPRIS D-Bus interface (no playerctl needed). If no player is running yet
+# (e.g. Spotify just launched), keeps trying in the background for up to 15 s.
+CMD="${1:-play-pause}"
+case "$CMD" in
+  play) M=Play ;; pause) M=Pause ;; play-pause|toggle) M=PlayPause ;; next) M=Next ;; previous|prev) M=Previous ;;
+  status) ;; *) echo "usage: jarvis-media play|pause|play-pause|next|previous|status"; exit 1 ;;
+esac
+players() { gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
+  --method org.freedesktop.DBus.ListNames | grep -o "org.mpris.MediaPlayer2.[A-Za-z0-9_.-]*" | sed 's/,$//'; }
+pick() { local p; p="$(players | grep -iE "tidal|spotify" | head -1)"; [ -n "$p" ] || p="$(players | head -1)"; echo "$p"; }
+if [ "$CMD" = status ]; then
+  for p in $(players); do echo "$p: $(gdbus call --session --dest "$p" --object-path /org/mpris/MediaPlayer2 --method org.freedesktop.DBus.Properties.Get org.mpris.MediaPlayer2.Player PlaybackStatus 2>/dev/null)"; done; exit 0
+fi
+P="$(pick)"
+if [ -n "$P" ]; then
+  gdbus call --session --dest "$P" --object-path /org/mpris/MediaPlayer2 --method "org.mpris.MediaPlayer2.Player.$M" >/dev/null && echo "$M sent to ${P#org.mpris.MediaPlayer2.}"; exit
+fi
+# no player yet: retry in background (app may still be starting)
+( for _ in $(seq 15); do sleep 1; P="$(pick)"; if [ -n "$P" ]; then sleep 2; gdbus call --session --dest "$P" --object-path /org/mpris/MediaPlayer2 --method "org.mpris.MediaPlayer2.Player.$M" >/dev/null; exit; fi; done ) >/dev/null 2>&1 &
+disown; echo "no player running yet — will send $M as soon as one starts"

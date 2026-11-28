@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Start the Jarvis Orb, or (if running) forward --toggle / --quit / --peek / --aside / --center to it.
+D="$(dirname "$(readlink -f "$0")")"
+case " $* " in
+  *" --quit "*|*" --peek "*|*" --aside "*|*" --center "*|*" --hide "*)
+    pgrep -f "electron.*Personal Assistant/orb" >/dev/null || exit 0 ;;   # not running: nothing to tell it
+esac
+exec "$D/node_modules/.bin/electron" "$D" --ozone-platform=x11 "$@" >/dev/null 2>&1

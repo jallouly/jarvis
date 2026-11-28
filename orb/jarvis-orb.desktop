@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Jarvis Orb
+Comment=Click the dot and talk to Jarvis
+Exec=sh -c 'exec "$HOME/.local/bin/jarvis-orb"'
+Icon=audio-input-microphone
+Terminal=false
+X-GNOME-Autostart-enabled=true
