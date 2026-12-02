@@ -100,3 +100,6 @@ Threat model, safety layers, how it was attacked and tested, and known limits: [
 
 ## Author
 **Mohamed Aziz Jallouli**, Cyber Security Engineering student. [LinkedIn](https://www.linkedin.com/in/mohamed-aziz-jallouli) · [GitHub](https://github.com/jallouly)
+
+## License
+MIT. See [LICENSE](LICENSE).
